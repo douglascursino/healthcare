@@ -1,0 +1,6 @@
+{
+  "name": "Health Care Medical Portal",
+  "description": "Patient portal to track personal physical metrics, calculate Body Mass Index (BMI), view historic health changes, and consult trends over time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

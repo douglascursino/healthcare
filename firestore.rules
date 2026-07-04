@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Regras de segurança para os registros de IMC (BMI) do portal médico
+    // Estrutura: dados/{userId}/medicoes/{medicaoId}
+    match /dados/{userId} {
+      // Permite leitura e escrita se o usuário estiver autenticado e for o proprietário do UID
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Subcoleção de medições individuais do usuário
+      match /medicoes/{medicaoId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}
